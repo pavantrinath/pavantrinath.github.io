@@ -117,3 +117,8 @@ h1,h2{letter-spacing:-.045em;line-height:1.12}
 .heart-burst>span:nth-child(3n+1){color:#ad4665;font-size:21px}
 @keyframes harini-heart-burst{0%{opacity:0;transform:translate(-50%,15px) scale(.3)}15%{opacity:1}75%{opacity:.8}100%{opacity:0;transform:translate(var(--heart-x),var(--heart-y)) rotate(var(--heart-turn)) scale(1)}}
 @media(prefers-reduced-motion:reduce){.heart-burst>span{animation:none;opacity:.55;transform:translate(calc(var(--heart-x)*.3),calc(var(--heart-y)*.3));font-size:12px}}
+.career-summary{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted)}
+.career-summary summary{cursor:pointer;font-weight:500;color:var(--ink)}
+.career-summary dl{margin:12px 0 0;display:grid;gap:8px}
+.career-summary dt{font-weight:600;color:var(--ink)}
+.career-summary dd{margin:0;line-height:1.6}

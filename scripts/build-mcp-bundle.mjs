@@ -5,8 +5,11 @@ import { resolve } from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFile(resolve(root, path), 'utf8');
 const assets = {};
-for (const [path, type] of [['index.html', 'text/html'], ['app.js', 'text/javascript'], ['portfolio-qa.mjs', 'text/javascript'], ['portfolio-entities.mjs', 'text/javascript'], ['portfolio-architectures.mjs', 'text/javascript'], ['bowling-scene.mjs', 'text/javascript'], ['style.css', 'text/css']]) {
+for (const [path, type] of [['index.html', 'text/html'], ['app.js', 'text/javascript'], ['portfolio-qa.mjs', 'text/javascript'], ['portfolio-entities.mjs', 'text/javascript'], ['portfolio-architectures.mjs', 'text/javascript'], ['bowling-scene.mjs', 'text/javascript'], ['style.css', 'text/css'], ['robots.txt', 'text/plain'], ['sitemap.xml', 'application/xml'], ['favicon.svg', 'image/svg+xml']]) {
   assets['/' + path] = { body: await read(path), type: type + '; charset=utf-8' };
+}
+for (const [path, type] of [['favicon.ico', 'image/x-icon'], ['og-image.png', 'image/png']]) {
+  assets['/' + path] = { body: (await readFile(resolve(root, path))).toString('base64'), type, base64: true };
 }
 const facts = (await read('portfolio-qa.mjs')).replace(/export /g, '');
 const architectures = (await read('portfolio-architectures.mjs')).replace(/export /g, '');
@@ -28,7 +31,8 @@ function serveStatic(request) {
   const path = new URL(request.url).pathname;
   const asset = STATIC_ASSETS[path === '/' ? '/index.html' : path];
   if (!asset) return new Response('Not found',{status:404});
-  return new Response(request.method === 'HEAD' ? null : asset.body,{headers:{'Content-Type':asset.type,'Cache-Control':'public, max-age=0, must-revalidate','X-Content-Type-Options':'nosniff'}});
+  const body = request.method === 'HEAD' ? null : (asset.base64 ? Uint8Array.from(atob(asset.body), c => c.charCodeAt(0)) : asset.body);
+  return new Response(body,{headers:{'Content-Type':asset.type,'Cache-Control':'public, max-age=0, must-revalidate','X-Content-Type-Options':'nosniff'}});
 }
 `;
 await mkdir(resolve(root, '.wrangler'), { recursive: true });
