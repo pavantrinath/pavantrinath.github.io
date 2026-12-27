@@ -151,11 +151,11 @@ async function askAI(){
   const explicitName=/^(?:(?:hi|hello|hey)\b[!,.\s]*)?(?:my name is|i am|i’m|i'm|this is|call me|it's)\s+/i.test(message)&&visitorNameFrom(message);
   if(explicitName){await saveIntroduction(explicitName);return;}
   if(awaitingName){
-    if(classify(normalizePrompt(message).corrected)==='greeting'){updatePrompt(true);return;}
     const name=visitorNameFrom(message);
     if(name){await saveIntroduction(name);return;}
-    finishIntroduction();
-    if(/^skip[.!]*$/i.test(message)){$('#prompt').value='';updatePrompt();return;}
+    $('#intent').textContent='INTRODUCTION';
+    $('#answer').textContent='Before we dive in, what’s your name? Just type your name and press Enter.';
+    return;
   }
   showCareerPreview(message);
   if(isModelingQuestion(message)&&!aiEnabled){$('#answer').textContent='AI is unavailable right now. Please try your modeling question again later.';return;}
@@ -234,7 +234,7 @@ initBowlingScene(document.querySelector('#bowling-scene'));
 function finishIntroduction(){
  awaitingName=false;
  $('#visitor-notice').hidden=true;
- $('#visitor-skip').hidden=true;
+ const sug=$('#suggestions');if(sug)sug.hidden=false;
  $('#prompt').placeholder='Ask about Pavan’s work, interests, or experience';
 }
 function isHariniIntroduction(raw,collectingName=false){
@@ -307,8 +307,14 @@ async function saveIntroduction(name){
   if(!special)$('#answer').textContent='Nice to meet you, '+name+'! What would you like to know about Pavan?';
   $('#intent').textContent='NAME SAVED';
  }catch(error){
-  if(error.name!=='AbortError'&&version===aiVersion){if(special)$('#intent').textContent='HELLO, HARINI / NAME NOT SAVED';else $('#answer').textContent='Could not save your name. Try again, skip, or ask a question.';}
+  if(error.name!=='AbortError'&&version===aiVersion){
+   introducedVisitor=name;
+   finishIntroduction();
+   $('#prompt').value='';
+   renderEditor('');
+   if(!special)$('#answer').textContent='Nice to meet you, '+name+'! What would you like to know about Pavan?';
+   $('#intent').textContent=special?'HELLO, HARINI':'INTRODUCED';
+  }
  }finally{if(version===aiVersion)$('#ask-ai').disabled=!$('#prompt').value.trim();}
 }
-$('#visitor-skip').addEventListener('click',()=>{finishIntroduction();$('#prompt').value='';updatePrompt();$('#prompt').focus();});
 
