@@ -122,3 +122,104 @@ h1,h2{letter-spacing:-.045em;line-height:1.12}
 .career-summary dl{margin:12px 0 0;display:grid;gap:8px}
 .career-summary dt{font-weight:600;color:var(--ink)}
 .career-summary dd{margin:0;line-height:1.6}
+
+/* Adaptive white/black theme following system preference, with deeper forest green. */
+:root{
+  color-scheme:light dark;
+  --paper:#ffffff;
+  --surface:#f5f7f6;
+  --surface-2:#ffffff;
+  --ink:#13221c;
+  --muted:#5a6660;
+  --line:#dce3de;
+  --border:#b8c7be;
+  --shadow:#e3eae5;
+  --green:#1b4332;
+  --green-mid:#275943;
+  --green-text:#1b4332;
+  --green-soft:#d4e6dc;
+  --green-chip:#e2efe8;
+  --green-chip-border:#8eb39f;
+  --lime:#d4e6dc;
+  --curve-shadow:#dceae2;
+  --dot-ring:#c8dfd2;
+  --svg-shadow:#13221c14;
+}
+.wordmark span,em,.antenna,.empty-icon{color:var(--green-mid)}
+.online i,.status-dot{background:var(--green-mid)}
+.toy,.job-detail,.empty-state{background:var(--surface);border-color:var(--border)}
+.toy{box-shadow:7px 7px 0 var(--shadow)}
+.toy-top,.toy-bottom{border-color:var(--line)}
+.input-wrap,#opportunity-form input,#opportunity-form textarea{background:var(--surface-2);border-color:var(--border);color:var(--ink)}
+.input-wrap:focus-within{outline-color:var(--green-mid)}
+.prompt-symbol{color:var(--green-mid)}
+.suggestions button{border-color:var(--border)}
+.suggestions button:hover{background:var(--green-soft);border-color:var(--green-mid)}
+.correction button,.branch-skills,.recipient a{color:var(--green-text)}
+.inline-link{border-bottom-color:var(--green-text)}
+#ask-ai{background:var(--green);color:#ffffff}
+.llm-bubble{background:var(--surface-2);border-color:var(--border);box-shadow:0 4px 12px var(--svg-shadow)}
+.llm-bubble:before{background:var(--surface-2);border-left-color:var(--border);border-top-color:var(--border)}
+.scene-replay:hover{background:var(--green-soft);color:var(--ink)}
+.grid{stroke:var(--line)}
+.curve-shadow{stroke:var(--curve-shadow)}
+.career-curve{stroke:var(--green-mid)}
+.job-dot{background:var(--green-mid);box-shadow:0 0 0 1px var(--green-mid)}
+.job[aria-pressed=true] .job-dot{background:var(--green);box-shadow:0 0 0 6px var(--dot-ring)}
+.branch-tree svg path{stroke:var(--green-chip-border)}
+.branch-tree svg circle{fill:var(--green-mid)}
+.branch-buttons button{background:var(--surface-2);border-color:var(--border);color:var(--ink)}
+.branch-buttons button[aria-pressed=true]{background:var(--green-soft);border-color:var(--green-mid)}
+.architecture-chips span{background:var(--green-chip);border-color:var(--green-chip-border)}
+.entity{background:var(--green-chip);border-color:var(--green-chip-border)}
+.entity small,#prompt-mirror .entity small{color:var(--green-text)}
+#prompt-mirror .entity,#prompt-mirror .entity[data-type="PERSON"]{background:var(--green-chip);box-shadow:0 0 0 1px var(--green-chip-border)}
+#opportunity-dialog{background:var(--paper);border-color:var(--border);box-shadow:8px 8px 0 var(--shadow)}
+.compose-actions button{border-color:var(--border)}
+.compose-actions .send-draft{background:var(--green);border-color:var(--green);color:#ffffff}
+.career-preview{scrollbar-color:var(--green-chip-border) transparent}
+
+/* Theme-aware bowling scene vector colors. */
+.bowling-scene svg>path:first-of-type{stroke:var(--line)}
+.bowling-scene [data-part="crease"]{stroke:var(--green-chip-border)}
+.bowling-scene [data-part="shadow"]{fill:var(--svg-shadow)}
+.bowling-scene [data-part="seat"] path,.bowling-scene [data-part="desk"]>path:first-child{stroke:var(--green-mid)}
+.bowling-scene [data-part="desk"]>path:nth-child(2){fill:var(--green-chip);stroke:var(--green)}
+.bowling-scene [data-part="desk"]>path:nth-child(3){stroke:var(--green)}
+.bowling-scene [data-part="desk"] text{fill:var(--green-text)}
+.bowling-scene [data-part="torso"],.bowling-scene [data-part="left-leg"],.bowling-scene [data-part="right-leg"]{stroke:var(--ink)}
+.bowling-scene [data-part="left-arm"]{stroke:var(--green)}
+.bowling-scene [data-part="right-arm"]{stroke:var(--muted)}
+.bowling-scene [data-part="head"]{fill:var(--surface);stroke:var(--ink)}
+.bowling-scene [data-part="eye"]{fill:var(--ink)}
+.bowling-scene [data-part="caption"]{fill:var(--muted)}
+
+@media(prefers-color-scheme:dark){
+  :root{
+    --paper:#000000;
+    --surface:#0e1311;
+    --surface-2:#141b18;
+    --ink:#edf2ef;
+    --muted:#93a39b;
+    --line:#222b26;
+    --border:#2c3a33;
+    --shadow:#132019;
+    --green:#245a41;
+    --green-mid:#387d5c;
+    --green-text:#5ca883;
+    --green-soft:#153023;
+    --green-chip:#10241a;
+    --green-chip-border:#2a5741;
+    --lime:#153023;
+    --curve-shadow:#11261b;
+    --dot-ring:#1c402f;
+    --svg-shadow:#00000066;
+  }
+  .entity[data-type="EMAIL"],.entity[data-type="RESEARCH TOPIC"],.entity[data-type="PROJECT"],.entity[data-type="ARCHITECTURE"]{background:#1f192e;border-color:#493d6b}
+  .entity[data-type="EMAIL"] small{color:#bcaae8}
+  .entity[data-type="LOCATION"]{background:#14222c;border-color:#34566e}
+  .entity[data-type="INTEREST"],.entity[data-type="MOVIE"],.entity[data-type="FOOD"],.entity[data-type="DRINK"]{background:#292114;border-color:#634e2a}
+  .entity[data-type="INTENT"],.entity[data-type="TOPIC"]{background:#161d19;border-color:#324039}
+  .entity[data-type="OBJECT"]{background:#261d17;border-color:#594437}
+  #opportunity-dialog::backdrop{background:#000000b3}
+}

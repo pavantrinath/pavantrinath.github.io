@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#f6f4ed"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#d9ded1" stroke-width="2"/>
-  <text x="11" y="44" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" letter-spacing="-2" fill="#253d33">pt<tspan fill="#8a9c6d">_</tspan></text>
+  <style>
+    .bg{fill:#ffffff}.bd{stroke:#dce3de}.tx{fill:#13221c}.ac{fill:#1b4332}
+    @media(prefers-color-scheme:dark){.bg{fill:#000000}.bd{stroke:#222b26}.tx{fill:#edf2ef}.ac{fill:#3f8463}}
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <rect class="bd" x="2" y="2" width="60" height="60" rx="12" fill="none" stroke-width="2"/>
+  <text class="tx" x="11" y="44" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" letter-spacing="-2">pt<tspan class="ac">_</tspan></text>
 </svg>
