@@ -50,7 +50,7 @@ export const BRANCH_ARCHITECTURES = {
   ebay: [[], [], ['ranking']],
   liftoff: [['sequential'], ['ranking'], ['ranking', 'sequential']],
   xai: [['generative'], ['foundation', 'recurrent'], ['foundation', 'decisions']],
-  robinhood: [['ranking', 'generative', 'sequential'], ['decisions', 'recurrent'], ['foundation', 'decisions', 'recurrent']]
+  robinhood: [['foundation', 'decisions', 'recurrent'], ['decisions', 'recurrent'], ['foundation', 'decisions', 'recurrent'], ['sequential', 'generative', 'ranking']]
 };
 const escapeArchitecture = text => text.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderArchitectureKnowledge(job, branch) {

@@ -18,7 +18,7 @@ test('timeline branch families render hands-on and related knowledge with refere
   for(const key of keys){assert(ARCHITECTURE_FAMILIES[key]);assert(html.includes(ARCHITECTURE_FAMILIES[key].title.replace(/&/g,'&amp;')));}
   if(keys.length){assert.match(html,/Worked with/);assert.match(html,/Related patterns/);}
  }
- const ranking=renderArchitectureKnowledge('robinhood',0);
+ const ranking=renderArchitectureKnowledge('robinhood',3);
  assert.match(ranking,/MaskNet/);
  assert.match(ranking,/PLUM/);
  assert.match(ranking,/HSTU/);
