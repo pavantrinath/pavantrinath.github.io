@@ -2,11 +2,17 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { buildWriting } from './build-writing.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
+const { builtFiles } = await buildWriting(root);
 const read = path => readFile(resolve(root, path), 'utf8');
 const assets = {};
-for (const [path, type] of [['index.html', 'text/html'], ['app.js', 'text/javascript'], ['portfolio-qa.mjs', 'text/javascript'], ['portfolio-entities.mjs', 'text/javascript'], ['portfolio-architectures.mjs', 'text/javascript'], ['bowling-scene.mjs', 'text/javascript'], ['style.css', 'text/css'], ['robots.txt', 'text/plain'], ['sitemap.xml', 'application/xml'], ['favicon.svg', 'image/svg+xml']]) {
+for (const [path, type] of [['index.html', 'text/html'], ['app.js', 'text/javascript'], ['portfolio-qa.mjs', 'text/javascript'], ['portfolio-entities.mjs', 'text/javascript'], ['portfolio-architectures.mjs', 'text/javascript'], ['bowling-scene.mjs', 'text/javascript'], ['style.css', 'text/css'], ['robots.txt', 'text/plain'], ['sitemap.xml', 'application/xml'], ['favicon.svg', 'image/svg+xml'], ['writing/posts.json', 'application/json']]) {
   assets['/' + path] = { body: await read(path), type: type + '; charset=utf-8' };
+}
+for (const post of builtFiles) {
+  assets['/writing/' + post.slug] = { body: post.html, type: 'text/html; charset=utf-8' };
+  assets['/writing/' + post.slug + '/'] = { body: post.html, type: 'text/html; charset=utf-8' };
 }
 for (const [path, type] of [['favicon.ico', 'image/x-icon'], ['og-image.png', 'image/png']]) {
   assets['/' + path] = { body: (await readFile(resolve(root, path))).toString('base64'), type, base64: true };

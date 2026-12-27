@@ -233,7 +233,7 @@ initBowlingScene(document.querySelector('#bowling-scene'));
 
 function finishIntroduction(){
  awaitingName=false;
- $('#visitor-notice').hidden=true;
+ const notice=$('#visitor-notice');if(notice)notice.hidden=true;
  const sug=$('#suggestions');if(sug)sug.hidden=false;
  $('#prompt').placeholder='Ask about Pavan’s work, interests, or experience';
 }
@@ -317,4 +317,17 @@ async function saveIntroduction(name){
   }
  }finally{if(version===aiVersion)$('#ask-ai').disabled=!$('#prompt').value.trim();}
 }
+(async()=>{
+ try{
+  const res=await fetch('/writing/posts.json');
+  if(!res.ok)return;
+  const posts=await res.json();
+  if(!Array.isArray(posts)||!posts.length)return;
+  const list=$('#writing-list'),empty=$('#writing-empty');
+  if(!list)return;
+  list.innerHTML=posts.map(p=>`<a class="writing-card" href="/writing/${encodeURIComponent(p.slug)}"><span class="eyebrow">${escapeHTML(p.date)} · ${Number(p.readingMinutes)||1} MIN READ</span><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.description)}</p></a>`).join('');
+  list.hidden=false;
+  if(empty)empty.hidden=true;
+ }catch{/* Keep empty state when no manifest exists. */}
+})();
 

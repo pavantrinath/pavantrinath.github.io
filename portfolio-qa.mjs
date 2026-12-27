@@ -1,6 +1,6 @@
 // Verified portfolio answers shared by the browser and the model context.
 export const FACTS = {
-  greeting: 'Hello! I’m Atom, here to introduce Pavan. What’s your name?',
+  greeting: 'Hello! I’m Atom, here to introduce Pavan. Tell me your name to get started!',
   bot: 'I’m Atom, the AI assistant for this portfolio.',
   harini: 'Harini is Pavan’s wife. She and their son, Rithansh Krathu, are his reason to exist and excel.',
   rithansh: 'Rithansh Krathu is Pavan and Harini’s son. Pavan describes Harini and Rithansh as his reason to exist and excel.',
